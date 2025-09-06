@@ -15,10 +15,11 @@ export const webhookService = {
       };
       
       const fileName = `${id}.json`;
-      const filePath = path.join(process.cwd(), 'repos', fileName);
+      const reposDir = path.join(process.cwd(), 'src', 'repos');
+      const filePath = path.join(reposDir, fileName);
       
       // Ensure repos directory exists
-      await fs.mkdir(path.join(process.cwd(), 'repos'), { recursive: true });
+      await fs.mkdir(reposDir, { recursive: true });
       
       // Write the JSON file
       await fs.writeFile(filePath, JSON.stringify(webhookData, null, 2), 'utf8');
