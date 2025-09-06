@@ -1,0 +1,102 @@
+{
+    "module": "Contacts",
+    "record_id": 51532000000210620,
+    "record": {
+      "Owner": {
+        "name": "Gordon Ligon",
+        "id": "51532000000192036",
+        "email": "gordon.s.ligon@gmail.com"
+      },
+      "Email": "gordon@lendexdata.com",
+      "$currency_symbol": "$",
+      "$field_states": null,
+      "Other_Phone": null,
+      "Mailing_State": null,
+      "Other_State": null,
+      "Other_Country": null,
+      "Last_Activity_Time": "2025-09-05T19:18:06-04:00",
+      "Department": null,
+      "$state": "save",
+      "Unsubscribed_Mode": null,
+      "$process_flow": false,
+      "Assistant": null,
+      "Mailing_Country": null,
+      "$locked_for_me": false,
+      "id": "51532000000210624",
+      "$approved": true,
+      "Reporting_To": null,
+      "$approval": {
+        "delegate": false,
+        "takeover": false,
+        "approve": false,
+        "reject": false,
+        "resubmit": false
+      },
+      "Other_City": null,
+      "Created_Time": "2025-09-05T19:17:49-04:00",
+      "$editable": true,
+      "Home_Phone": null,
+      "Created_By": {
+        "name": "Gordon Ligon",
+        "id": "51532000000192036",
+        "email": "gordon.s.ligon@gmail.com"
+      },
+      "$zia_owner_assignment": null,
+      "Secondary_Email": null,
+      "$is_duplicate": false,
+      "Description": null,
+      "Vendor_Name": null,
+      "Mailing_Zip": null,
+      "$review_process": {
+        "approve": false,
+        "reject": false,
+        "resubmit": false
+      },
+      "Twitter": null,
+      "Other_Zip": null,
+      "Mailing_Street": null,
+      "$layout_id": {
+        "display_label": "Enhanced",
+        "name": "Enhanced",
+        "id": "51532000000210337"
+      },
+      "Salutation": null,
+      "First_Name": "Gordon",
+      "Full_Name": "Ligon",
+      "Asst_Phone": null,
+      "Record_Image": null,
+      "Modified_By": {
+        "name": "Gordon Ligon",
+        "id": "51532000000192036",
+        "email": "gordon.s.ligon@gmail.com"
+      },
+      "$review": null,
+      "Skype_ID": null,
+      "Phone": null,
+      "Account_Name": {
+        "name": "Gordon Rocket Cars Inc",
+        "id": "51532000000210621"
+      },
+      "Email_Opt_Out": false,
+      "Modified_Time": "2025-09-05T19:17:49-04:00",
+      "Date_of_Birth": null,
+      "Mailing_City": null,
+      "Unsubscribed_Time": null,
+      "Title": "MR Wang dang",
+      "Other_Street": null,
+      "Mobile": null,
+      "$orchestration": false,
+      "Last_Name": "Ligon",
+      "Layout": {
+        "display_label": "Enhanced",
+        "name": "Enhanced",
+        "id": "51532000000210337"
+      },
+      "$in_merge": false,
+      "Locked__s": false,
+      "Lead_Source": null,
+      "Tag": [],
+      "Fax": null,
+      "$approval_state": "approved"
+  }
+  }

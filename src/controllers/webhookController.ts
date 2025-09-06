@@ -6,14 +6,13 @@ export const webhookController = {
     try {
       console.log('Received Zoho webhook:', JSON.stringify(req.body, null, 2));
       
-      // Store the webhook data as JSON
-      const result = await webhookService.storeWebhookData(req.body);
+      // Send email using SendGrid
+      await webhookService.sendEmail(req.body);
       
       res.status(200).json({
         success: true,
-        message: 'Webhook received and stored successfully',
-        id: result.id,
-        timestamp: result.timestamp
+        message: 'Webhook received and email sent successfully',
+        timestamp: new Date().toISOString()
       });
     } catch (error) {
       console.error('Error handling webhook:', error);

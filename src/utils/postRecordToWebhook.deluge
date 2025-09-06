@@ -1,0 +1,14 @@
+string button.postRecordToWebhook(int recordId, String moduleName)
+{
+    payload = {"ok":"true"};
+    headers = {"Content-Type":"application/json"};
+    resp = invokeurl
+    [
+        url :"https://zoho-mail-toy-production.up.railway.app/webhook/zoho-mail"
+        type : POST
+        headers: headers
+        body : payload.toString()
+        // connection:"railway_webhook" // add if you created a Connection
+    ];
+    return resp.toString();
+}
