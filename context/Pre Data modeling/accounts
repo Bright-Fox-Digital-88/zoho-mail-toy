@@ -1,0 +1,131 @@
+// ================== Accounts (Zoho CRM) — updated with onboarding fields ==================
+
+// Existing picklists
+export type AccountType =
+  | 'Analyst'
+  | 'Competitor'
+  | 'Customer'
+  | 'Distributor'
+  | 'Integrator'
+  | 'Investor'
+  | 'Other'
+  | 'Partner'
+  | 'Press'
+  | 'Prospect'
+  | 'Reseller'
+  | 'Supplier'
+  | 'Vendor';
+
+export type AccountOwnership =
+  | 'Other'
+  | 'Private'
+  | 'Public'
+  | 'Subsidiary'
+  | 'Government'
+  | 'Partnership'
+  | 'Privately Held'
+  | 'Public Company';
+
+export type AccountRating =
+  | 'Acquired'
+  | 'Active'
+  | 'Market Failed'
+  | 'Project Cancelled'
+  | 'Shut Down';
+
+// Reuse from Leads (already defined in your codebase)
+export type AccountIndustry = LeadIndustry;
+
+// ---------- NEW picklists from screenshots ----------
+export type AccountStatus =
+  | 'Onboarding'
+  | 'Live'
+  | 'Paused'
+  | 'Account Closed';
+
+export type CRMFileFlowStatus =
+  | 'Not received'
+  | 'Received - Not Reviewed'
+  | 'Received - Issue'
+  | 'Received - Mapped'
+  | 'Received - Ingested';
+
+export type CRMLoginFlowStatus =
+  | 'Not received'
+  | 'Received - Not Verified'
+  | 'Received - Not Working'
+  | 'Received - Missing Information'
+  | 'Received - Verified';
+
+export type DMSStatus =
+  | 'Not received'
+  | 'Received - Not Verified'
+  | 'Received - Not Working'
+  | 'Received - Missing Information'
+  | 'Received - Verified';
+
+export type PADStatus =
+  | 'Envelope Created'
+  | 'Envelope Completed'
+  | 'Declined';
+
+// ---------- Common subtypes ----------
+export interface PostalAddress {
+  street?: string | null;
+  city?: string | null;
+  state?: string | null;
+  code?: string | null;      // postal/zip; keep string to preserve leading zeros
+  country?: string | null;
+}
+
+export interface BillingShipping {
+  billing?: PostalAddress | null;
+  shipping?: PostalAddress | null;
+}
+
+// ---------- Account record ----------
+export interface Account {
+  id: string;                               // Zoho record id
+  owner_id?: string | null;                 // "Account Owner" (FK to users)
+
+  account_name: string;                     // required in Zoho
+  site?: string | null;                     // "Account Site"
+  parent_account_id?: string | null;        // lookup to Accounts
+  parent_account_name?: string | null;
+
+  account_number?: string | null;           // Zoho "Long Integer"; use string if formatting matters
+  phone?: string | null;
+  fax?: string | null;
+  website?: string | null;
+  ticker_symbol?: string | null;
+
+  account_type?: AccountType | null;
+  ownership?: AccountOwnership | null;
+  industry?: AccountIndustry | null;
+  rating?: AccountRating | null;
+
+  annual_revenue?: number | null;           // currency (base currency)
+  employees?: number | null;
+  sic_code?: string | null;
+
+  addresses?: BillingShipping | null;       // Billing & Shipping blocks
+
+  description?: string | null;
+  metadata?: Record<string, any> | null;    // JSON blob for unmapped fields
+  notes?: string | null;
+
+  // Audit
+  created_by?: string | null;
+  modified_by?: string | null;
+  created_at?: Date;
+  updated_at?: Date;
+
+  // ---------- Onboarding & lifecycle (new) ----------
+  account_status?: AccountStatus | null;          // "Account Status" picklist
+  dms_status?: DMSStatus | null;                  // "DMS Status" picklist
+  crm_login_flow_status?: CRMLoginFlowStatus | null; // "CRM Login Flow Status" picklist
+  crm_file_flow_status?: CRMFileFlowStatus | null;   // "CRM File Flow Status" picklist
+  pad_status?: PADStatus | null;                  // "PAD Status" picklist
+  live_status?: boolean | null;                   // "Live Status" checkbox
+  billing_captured?: boolean | null;              // "Billing Captured" checkbox
+}
