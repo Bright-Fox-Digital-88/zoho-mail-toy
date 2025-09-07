@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import webhookRoutes from './routes/webhook';
+import onboardingRoutes from './routes/onboarding';
 
 // Load environment variables
 dotenv.config();
@@ -16,6 +17,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Routes
 app.use('/webhook', webhookRoutes);
+app.use('/onboarding', onboardingRoutes);
 
 // Health check endpoint
 app.get('/health', (_req, res) => {
@@ -48,6 +50,8 @@ app.listen(PORT, () => {
   console.log(`🚀 Zoho Webhook API server running on port ${PORT}`);
   console.log(`📊 Health check: http://localhost:${PORT}/health`);
   console.log(`🔗 Webhook endpoint: http://localhost:${PORT}/webhook/zoho-mail`);
+  console.log(`🎯 Onboarding init: http://localhost:${PORT}/onboarding/init`);
+  console.log(`🎯 Onboarding reminder: http://localhost:${PORT}/onboarding/reminder`);
 });
 
 export default app;
